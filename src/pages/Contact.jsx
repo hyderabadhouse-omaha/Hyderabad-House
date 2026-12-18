@@ -203,7 +203,7 @@ export default function Contact() {
             </ul>
             <div className="contact-reasons__hours">
               <span className="contact-reasons__dot" />
-              <span>Open now · Mon – Sun · 11 AM – 9 PM</span>
+              <span>Open daily · 11 AM – 9 PM · Happy Hour Fri &amp; Sat 9 PM – 12 AM</span>
             </div>
           </div>
 

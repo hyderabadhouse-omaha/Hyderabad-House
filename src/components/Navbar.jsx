@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import liquidGlass from '../lib/liquidGlass'
 import { isOfferLive } from '../data/biryaniUtsav'
+import { BIRYANI_BOGO, ORDER_URL, isPromoLive } from '../data/promos'
 import './Navbar.css'
 
 const links = [
@@ -57,6 +58,7 @@ export default function Navbar() {
   useEffect(() => { setOpen(false); window.scrollTo(0, 0) }, [pathname])
 
   const utsavLive = isOfferLive()
+  const bogoLive = isPromoLive(BIRYANI_BOGO)
 
   // Lock body scroll when drawer is open
   useEffect(() => {
@@ -83,6 +85,13 @@ export default function Navbar() {
           </nav>
 
           <div className="navbar__right">
+            {bogoLive && (
+              <a href={ORDER_URL} target="_blank" rel="noreferrer" className="navbar__utsav"
+                aria-label="Buy one biryani, get the second at 75% off. Order online">
+                <span className="navbar__utsav-dot" aria-hidden="true" />
+                <span className="navbar__utsav-label">75% Off Biryani</span>
+              </a>
+            )}
             {utsavLive && (
               <Link to="/biryani-utsav" className="navbar__utsav" aria-label="October Biryani Utsav">
                 <span className="navbar__utsav-dot" aria-hidden="true" />
@@ -130,6 +139,12 @@ export default function Navbar() {
             ))}
           </nav>
 
+          {bogoLive && (
+            <a href={ORDER_URL} target="_blank" rel="noreferrer" className="navbar__drawer-utsav">
+              <span className="navbar__utsav-dot" aria-hidden="true" />
+              <span>2nd Biryani 75% Off</span>
+            </a>
+          )}
           {utsavLive && (
             <Link to="/biryani-utsav" className="navbar__drawer-utsav">
               <span className="navbar__utsav-dot" aria-hidden="true" />

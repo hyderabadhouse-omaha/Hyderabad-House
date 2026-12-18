@@ -60,6 +60,10 @@ export default function Footer() {
               <span>Mon – Sun</span>
               <span className="footer__hours-time">11am – 9pm</span>
             </div>
+            <div className="footer__hours-row">
+              <span>Happy Hour · Fri &amp; Sat</span>
+              <span className="footer__hours-time">9pm – 12am</span>
+            </div>
             <div className="footer__hours-open">
               <span className="footer__hours-dot" />
               Open Every Day
@@ -80,6 +84,11 @@ export default function Footer() {
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
               <span className="footer__contact-hours-label">Mon – Sun</span>
               <span className="footer__contact-hours-time">11am – 9pm</span>
+            </div>
+            <div className="footer__contact-row footer__contact-row--hours">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M8 22h8M12 11v11M3 3h18l-9 9z"/></svg>
+              <span className="footer__contact-hours-label">Happy Hour · Fri &amp; Sat</span>
+              <span className="footer__contact-hours-time">9pm – 12am</span>
             </div>
             <div className="footer__contact-open">
               <span className="footer__hours-dot" />

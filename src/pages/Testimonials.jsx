@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import PageHero from '../components/PageHero'
+import SEO from '../components/SEO'
 import useScrollReveal from '../hooks/useScrollReveal'
 import './Testimonials.css'
 
@@ -95,6 +96,12 @@ export default function Testimonials() {
 
   return (
     <main className="testimonials-page">
+      <SEO
+        title="Reviews & Testimonials | Hyderabad House Omaha"
+        description="What guests say about Hyderabad House Omaha, dum biryani, curries, kebabs, hospitality and private celebrations in West Omaha, Nebraska."
+        path="/testimonials"
+        keywords="Hyderabad House Omaha reviews, best biryani Omaha reviews, Indian restaurant reviews Omaha"
+      />
       <PageHero
         title="What Our Guests Say"
         subtitle="Real experiences from our valued guests, straight from the heart."

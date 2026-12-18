@@ -251,7 +251,7 @@ export default function AboutUs() {
               </div>
               <div className="about-visit__status-float">
                 <span className="about-visit__dot" />
-                <span>Open Now</span>
+                <span>Open Daily</span>
               </div>
             </div>
 

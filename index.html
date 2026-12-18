@@ -161,17 +161,23 @@
       "openingHoursSpecification": [
         {
           "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Sunday"],
           "opens": "11:00",
           "closes": "21:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Friday", "Saturday"],
+          "opens": "11:00",
+          "closes": "23:59"
         }
       ],
       "specialOpeningHoursSpecification": {
         "@type": "OpeningHoursSpecification",
-        "description": "Happy Hours, 20% off appetizers and drinks (dine-in only)",
-        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        "opens": "15:00",
-        "closes": "18:00"
+        "description": "Late-Night Happy Hour, 20% off appetizers and drinks (dine-in only)",
+        "dayOfWeek": ["Friday", "Saturday"],
+        "opens": "21:00",
+        "closes": "23:59"
       },
       "amenityFeature": [
         { "@type": "LocationFeatureSpecification", "name": "Free Parking", "value": true },

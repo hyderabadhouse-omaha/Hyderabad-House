@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import useScrollReveal from '../hooks/useScrollReveal'
 import SEO from '../components/SEO'
 import { isOfferLive } from '../data/biryaniUtsav'
+import { BIRYANI_BOGO, HAPPY_HOUR, ORDER_URL, isPromoLive } from '../data/promos'
 import './Home.css'
 
 const homeJsonLd = {
@@ -26,6 +27,20 @@ const utsavSlide = {
   bgPos: 'center center',
   cta: [
     { label: 'Book Your Utsav', to: '/biryani-utsav', variant: 'primary' },
+  ],
+}
+
+const bogoSlide = {
+  eyebrow: `2nd Biryani 75% Off · ${BIRYANI_BOGO.dates}`,
+  eyebrowAccent: true,
+  title: 'Buy One Biryani,\nGet the Second\nat 75% Off',
+  desc: 'More biryani, more pulav, more savings. Mix & match biryani and pulav in any size, Regular, Jumbo, Half Tray, Full Tray or Family. Online orders only, both biryanis the same size.',
+  bg: '/images/biryani.webp',
+  bgSm: '/images/biryani-sm.webp',
+  bgPos: 'right center',
+  cta: [
+    { label: 'Order Online', to: ORDER_URL, variant: 'primary' },
+    { label: 'See Biryani Menu', to: '/menu', variant: 'outline' },
   ],
 }
 
@@ -166,9 +181,13 @@ function CountUp({ to, suffix = '', decimals = 0, duration = 1600 }) {
 }
 
 function HeroSlider() {
-  // Prepend the utsav slide while the offer is live.
+  // Prepend promo slides while each offer is live.
   const slides = useMemo(
-    () => (isOfferLive() ? [utsavSlide, ...baseSlides] : baseSlides),
+    () => [
+      ...(isPromoLive(BIRYANI_BOGO) ? [bogoSlide] : []),
+      ...(isOfferLive() ? [utsavSlide] : []),
+      ...baseSlides,
+    ],
     [],
   )
   const [current, setCurrent] = useState(0)
@@ -179,7 +198,7 @@ function HeroSlider() {
   const timerRef = useRef(null)
 
   useEffect(() => {
-    const load = () => setLoaded(new Set([0, 1, 2]))
+    const load = () => setLoaded(new Set(slides.map((_, i) => i)))
     const id = 'requestIdleCallback' in window
       ? requestIdleCallback(load, { timeout: 2500 })
       : setTimeout(load, 1800)
@@ -187,7 +206,7 @@ function HeroSlider() {
       if ('requestIdleCallback' in window) cancelIdleCallback(id)
       else clearTimeout(id)
     }
-  }, [])
+  }, [slides])
 
   // (Re)start the auto-advance clock, called on mount and after every manual action
   const startTimer = () => {
@@ -338,7 +357,7 @@ export default function Home() {
     <main className="home">
       <SEO
         title="Hyderabad House Omaha | Authentic Hyderabadi Biryani, Curries & Kebabs"
-        description="Slow-cooked dum biryani, tandoori kebabs, and Andhra specials in the heart of Omaha, NE. Happy Hour 3–6 PM Mon–Fri. Open daily 11 AM – 9 PM. Dine-in, takeout & private party hall."
+        description="Slow-cooked dum biryani, tandoori kebabs, and Andhra specials in the heart of Omaha, NE. Open daily 11 AM – 9 PM. Late-night Happy Hour Fri & Sat 9 PM – midnight. Dine-in, takeout & private party hall."
         path="/"
         image="/images/dishes.webp"
         type="restaurant.restaurant"
@@ -432,16 +451,16 @@ export default function Home() {
           <div className="home-happy__head">
             <span className="home-happy__eyebrow">
               <span className="home-happy__pulse" />
-              Limited Time · Dine-in Only
+              Late Night · Dine-in Only
             </span>
             <h2 className="heading home-happy__title">
-              Happy Hours are<br /><em>Here.</em>
+              Late-Night<br /><em>Happy Hour.</em>
             </h2>
           </div>
 
           <div className="home-happy__body">
             <p className="home-happy__lead">
-              Flat <strong>20% off</strong> on all appetizers &amp; drinks. Every weekday from <strong>3 – 6 PM</strong>.
+              Good drinks, great company, better weekends. Flat <strong>20% off</strong> on all appetizers &amp; drinks, every <strong>{HAPPY_HOUR.days}</strong> from <strong>{HAPPY_HOUR.time}</strong>.
             </p>
             <div className="home-happy__meta">
               <span className="home-happy__meta-item">
@@ -451,14 +470,14 @@ export default function Home() {
                   <line x1="8" y1="2" x2="8" y2="6" />
                   <line x1="3" y1="10" x2="21" y2="10" />
                 </svg>
-                Mon – Fri
+                {HAPPY_HOUR.daysShort}
               </span>
               <span className="home-happy__meta-item">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
                   <circle cx="12" cy="12" r="10" />
                   <path d="M12 6v6l4 2" />
                 </svg>
-                3 – 6 PM
+                {HAPPY_HOUR.timeShort}
               </span>
               <span className="home-happy__meta-item">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
@@ -474,7 +493,7 @@ export default function Home() {
 
           <div className="home-happy__visual">
             <div className="home-happy__photo">
-              <img loading="lazy" decoding="async" src="/images/flavors.webp" alt="Happy hour appetizers and drinks, 20% off Mon–Fri at Hyderabad House Omaha" />
+              <img loading="lazy" decoding="async" src="/images/flavors.webp" alt="Late-night happy hour appetizers and drinks, Friday and Saturday 9 PM to midnight at Hyderabad House Omaha" />
               <div className="home-happy__photo-tint" />
             </div>
 
@@ -513,6 +532,28 @@ export default function Home() {
               <svg viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12 2l2.4 6.2 6.6.6-5 4.5 1.5 6.5L12 16.6 6.5 19.8 8 13.3l-5-4.5 6.6-.6z" fillOpacity="0.5" />
               </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Weekend Specials ──────────────── */}
+      <section className="section home-weekend">
+        <div className="container home-weekend__grid">
+          <div className="home-weekend__img reveal from-left">
+            <img loading="lazy" decoding="async" src="/images/dishes.webp" alt="Weekend special biryani and curries at Hyderabad House Omaha, served Friday through Sunday" />
+          </div>
+          <div className="home-weekend__text reveal from-right">
+            <span className="accent-bar green" />
+            <span className="label home-weekend__label">Every Friday, Saturday &amp; Sunday</span>
+            <h2 className="heading home-weekend__heading">Weekends Have a<br /><em>New Flavour!</em></h2>
+            <p className="body-lg">Discover exclusive dishes made just for your weekends. Our kitchen cooks a special lineup that you won't find on the weekday menu, so come hungry and ask what's cooking.</p>
+            <div className="home-weekend__days" aria-label="Weekend specials days">
+              <span>Fri</span><span>Sat</span><span>Sun</span>
+            </div>
+            <div className="home-weekend__actions">
+              <a href="tel:+14025059209" className="btn btn-primary">Ask What's Cooking</a>
+              <Link to="/menu" className="btn btn-outline">View Full Menu</Link>
             </div>
           </div>
         </div>
