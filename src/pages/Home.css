@@ -1017,61 +1017,6 @@
 }
 .home-happy__visual:hover .home-happy__photo img { transform: scale(1.08); }
 
-/* Burst badge */
-.home-happy__burst {
-  position: absolute;
-  top: -8px; right: -8px;
-  width: 130px;
-  height: 130px;
-  z-index: 3;
-  animation: happy-spin 20s linear infinite, happy-float 4s ease-in-out infinite;
-  transition: transform 0.5s var(--ease-out);
-}
-.home-happy__burst svg {
-  position: absolute;
-  inset: 0;
-  animation: happy-spin-inner 30s linear infinite reverse;
-}
-.home-happy__burst-inner {
-  position: absolute;
-  inset: 14px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--saffron-l), var(--saffron-d));
-  color: #fff;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 12px 30px rgba(224,123,24,0.5);
-  border: 2px solid rgba(255,255,255,0.2);
-}
-.home-happy__burst-num {
-  font-family: 'Playfair Display', serif;
-  font-size: 34px;
-  font-weight: 900;
-  line-height: 0.9;
-}
-.home-happy__burst-num em { font-style: normal; font-size: 20px; vertical-align: super; margin-left: 1px; }
-.home-happy__burst-off {
-  font-family: 'Playfair Display', serif;
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  margin-top: 2px;
-}
-@keyframes happy-spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-@keyframes happy-spin-inner {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-@keyframes happy-float {
-  0%, 100% { translate: 0 0; }
-  50% { translate: 0 -8px; }
-}
-.home-happy__visual:hover .home-happy__burst { transform: scale(1.1); }
 
 /* Floating icons */
 .home-happy__ico {
@@ -1167,15 +1112,6 @@
   .home-happy__photo-tint {
     background: linear-gradient(180deg, transparent 30%, rgba(10,6,2,0.5) 100%);
   }
-
-  .home-happy__burst {
-    width: 80px; height: 80px;
-    top: 12px; right: 12px;
-  }
-  .home-happy__burst-inner { inset: 8px; }
-  .home-happy__burst-num { font-size: 21px; }
-  .home-happy__burst-num em { font-size: 13px; }
-  .home-happy__burst-off { font-size: 10px; letter-spacing: 0.1em; }
 
   /* Keep the cocktail glass swaying in the bottom-left corner; hide others */
   .home-happy__ico { display: none; }

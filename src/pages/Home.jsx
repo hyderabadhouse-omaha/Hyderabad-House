@@ -460,7 +460,7 @@ export default function Home() {
 
           <div className="home-happy__body">
             <p className="home-happy__lead">
-              Good drinks, great company, better weekends. Flat <strong>20% off</strong> on all appetizers &amp; drinks, every <strong>{HAPPY_HOUR.days}</strong> from <strong>{HAPPY_HOUR.time}</strong>.
+              Good drinks, great company, better weekends. Join us every <strong>{HAPPY_HOUR.days}</strong>, <strong>{HAPPY_HOUR.time}</strong>.
             </p>
             <div className="home-happy__meta">
               <span className="home-happy__meta-item">
@@ -495,23 +495,6 @@ export default function Home() {
             <div className="home-happy__photo">
               <img loading="lazy" decoding="async" src="/images/flavors.webp" alt="Late-night happy hour appetizers and drinks, Friday and Saturday 9 PM to midnight at Hyderabad House Omaha" />
               <div className="home-happy__photo-tint" />
-            </div>
-
-            <div className="home-happy__burst" aria-hidden="true">
-              <svg viewBox="0 0 100 100" fill="none">
-                <g stroke="rgba(255,255,255,0.4)" strokeWidth="1">
-                  {Array.from({ length: 16 }).map((_, i) => {
-                    const a = (i / 16) * Math.PI * 2
-                    const x1 = 50 + Math.cos(a) * 44, y1 = 50 + Math.sin(a) * 44
-                    const x2 = 50 + Math.cos(a) * 50, y2 = 50 + Math.sin(a) * 50
-                    return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} />
-                  })}
-                </g>
-              </svg>
-              <div className="home-happy__burst-inner">
-                <span className="home-happy__burst-num">20<em>%</em></span>
-                <span className="home-happy__burst-off">OFF</span>
-              </div>
             </div>
 
             <div className="home-happy__ico home-happy__ico--drink" aria-hidden="true">
